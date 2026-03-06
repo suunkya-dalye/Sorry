@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Someone Special ❤️</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+height:100vh;
+background:linear-gradient(to bottom,#020111,#191621,#000);
+font-family:Arial;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* moon */
+
+.moon{
+position:absolute;
+top:70px;
+right:120px;
+width:130px;
+height:130px;
+background:#f5f3ce;
+border-radius:50%;
+box-shadow:0 0 60px #fff;
+}
+
+/* stars */
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+/* shooting star */
+
+.shooting{
+position:absolute;
+width:3px;
+height:80px;
+background:linear-gradient(white,transparent);
+transform:rotate(45deg);
+animation:shoot 6s linear infinite;
+}
+
+@keyframes shoot{
+0%{
+top:-100px;
+left:-100px;
+opacity:1;
+}
+100%{
+top:100%;
+left:100%;
+opacity:0;
+}
+}
+
+/* hearts */
+
+.heart{
+position:absolute;
+color:#ff4d6d;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-800px);
+opacity:0;
+}
+}
+
+/* card */
+
+.card{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:rgba(0,0,0,0.6);
+padding:45px;
+border-radius:20px;
+width:65%;
+box-shadow:0 0 20px rgba(255,255,255,0.3);
+}
+
+h1{
+color:#ff9ecb;
+}
+
+button{
+padding:14px 30px;
+border:none;
+background:#ff4d6d;
+color:white;
+font-size:17px;
+border-radius:12px;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+background:#ff1e4d;
+}
+
+.hidden{
+display:none;
+margin-top:25px;
+font-size:20px;
+line-height:1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+<div class="shooting"></div>
+
+<div class="card">
+
+<h1>Under This Beautiful Night Sky 🌙</h1>
+
+<p>
+Tonight the sky is full of stars… but honestly none of them
+shine as beautifully as your smile.
+</p>
+
+<p>
+I know I made a mistake and I truly feel sorry.
+Hurting you was never something I wanted.
+</p>
+
+<p>
+So I created this little page just for you,
+because you are someone really special in my life.
+</p>
+
+<button onclick="showMessage()">Click Here ❤️</button>
+
+<p class="hidden" id="msg">
+No matter how many stars are in the sky tonight,
+the most special one for me will always be you.
+
+I really hope you forgive me.  
+Your smile means more to me than anything. ✨
+</p>
+
+</div>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* stars */
+
+for(let i=0;i<150;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+star.style.animationDelay=Math.random()*3+"s";
+document.body.appendChild(star);
+}
+
+/* hearts */
+
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"%";
+heart.style.bottom="-20px";
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+},500);
+
+function showMessage(){
+document.getElementById("msg").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
